@@ -1,4 +1,4 @@
-import { useState, type DOMAttributes } from 'react';
+import { useState } from 'react';
 import getSum, { defaultSeprator } from "./stringCalculator"
 
 const App = () => {
