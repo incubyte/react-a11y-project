@@ -7,8 +7,8 @@ export default function getStringSum(input: string, seprator: string = defaultSe
         return 0;
     }
 
-    const parsedSperator = seprator.trim().length ? seprator : defaultSeprator
-    const numbers = trimmed.split(parsedSperator).map(num => {
+
+    const numbers = trimmed.split(seprator).map(num => {
         const value = Number(num.trim())
 
         if (!num.length || Number.isNaN(value)) {
