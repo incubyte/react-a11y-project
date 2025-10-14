@@ -1,10 +1,27 @@
 import { useState } from 'react';
+import getSum, {defaultSeprator} from "./stringCalculator"
 
 const App = () => {
-  const [input, setInput] = useState('');
-  const [result] = useState(null);
+  const [input, setInput] = useState<string>('');
+  const [limiter, setLimiter] = useState<string>(defaultSeprator);
+  const [result, setResult] = useState<number | null>(null);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
-  const handleCalculate = () => {};
+  const handleCalculate = () => {
+
+    if(!input){
+      setErrorMessage("Please enter a non empty input")
+      return;
+    }
+
+    try {
+      const sum = getSum(input, limiter)
+      setResult(sum)
+
+    } catch (error) {
+      setErrorMessage((error as Error).message)
+    }
+  };
 
   return (
     <div style={{ padding: '20px', backgroundColor: '#fff', color: '#aaa' }}>
@@ -16,13 +33,22 @@ const App = () => {
 
       <h2>String Calculator</h2>
 
-      <h1 style={{ fontSize: '20px' }}>Enter numbers</h1>
+      <h1 style={{ fontSize: '20px' }}>Enter numbers *</h1>
 
       <textarea
         style={{ margin: '10px 0', color: '#aaa' }}
         placeholder='Enter numbers'
         value={input}
         onChange={(e) => setInput(e.target.value)}
+      />
+
+      <h1 style={{ fontSize: '20px' }}>Enter Custom Limiter</h1>
+
+      <textarea
+        style={{ margin: '10px 0', color: '#aaa' }}
+        placeholder='Enter Limiter to split by (Optional)'
+        value={limiter}
+        onChange={(e) =>  setLimiter(e.target.value)}
       />
 
       <div
@@ -40,6 +66,10 @@ const App = () => {
 
       <div role='alert'>
         <p>Make sure you enter numbers correctly!</p>
+        {
+          errorMessage &&
+          <p style={{ color: 'red' }}>{errorMessage}</p>
+        }
       </div>
     </div>
   );
