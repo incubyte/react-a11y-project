@@ -25,16 +25,20 @@ const App = () => {
         onChange={(e) => setInput(e.target.value)}
       />
 
-      <div
+      <button
+        type='button'
         onClick={handleCalculate}
         style={{
-          padding: '10px',
+          padding: '10px 20px',
           backgroundColor: '#008cba',
           color: '#fff',
           border: 'none',
+          borderRadius: '4px',
+          cursor: 'pointer',
+          fontSize: '1rem',
         }}>
         Calculate
-      </div>
+      </button>
 
       {result !== null && <p style={{ color: 'green' }}>Result: {result}</p>}
 
