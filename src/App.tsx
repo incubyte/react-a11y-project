@@ -16,11 +16,22 @@ const App = () => {
       />
 
       <h1>String Calculator</h1>
-      <h2 style={{ fontSize: '20px' }}>Enter numbers</h2>
+
+      <label
+        htmlFor='numbers-input'
+        style={{
+          fontSize: '1.2rem',
+          fontWeight: 'bold',
+          display: 'block',
+          marginBottom: '8px',
+        }}>
+        Enter numbers
+      </label>
 
       <textarea
-        style={{ margin: '10px 0', color: '#333' }}
-        placeholder='Enter numbers'
+        id='numbers-input'
+        style={{ margin: '10px 0', color: '#333', width: '100%', minHeight: '80px' }}
+        placeholder='Enter numbers for calculation...'
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
