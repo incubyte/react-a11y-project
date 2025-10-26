@@ -53,9 +53,9 @@ const App = () => {
 
       {result !== null && <p style={{ color: 'green' }}>Result: {result}</p>}
 
-      <div role='alert'>
-        <p>Make sure you enter numbers correctly!</p>
-      </div>
+      <p style={{ fontSize: '0.9rem', color: '#666', marginTop: '10px' }}>
+        Make sure you enter numbers correctly!
+      </p>
     </div>
   );
 };
