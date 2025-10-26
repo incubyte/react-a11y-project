@@ -17,39 +17,44 @@ const App = () => {
 
       <h1>String Calculator</h1>
 
-      <label
-        htmlFor='numbers-input'
-        style={{
-          fontSize: '1.2rem',
-          fontWeight: 'bold',
-          display: 'block',
-          marginBottom: '8px',
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleCalculate();
         }}>
-        Enter numbers
-      </label>
+        <label
+          htmlFor='numbers-input'
+          style={{
+            fontSize: '1.2rem',
+            fontWeight: 'bold',
+            display: 'block',
+            marginBottom: '8px',
+          }}>
+          Enter numbers
+        </label>
 
-      <textarea
-        id='numbers-input'
-        style={{ margin: '10px 0', color: '#333', width: '100%', minHeight: '80px' }}
-        placeholder='Enter numbers for calculation...'
-        value={input}
-        onChange={(e) => setInput(e.target.value)}
-      />
+        <textarea
+          id='numbers-input'
+          style={{ margin: '10px 0', color: '#333', width: '100%', minHeight: '80px' }}
+          placeholder='Enter numbers for calculation...'
+          value={input}
+          onChange={(e) => setInput(e.target.value)}
+        />
 
-      <button
-        type='button'
-        onClick={handleCalculate}
-        style={{
-          padding: '10px 20px',
-          backgroundColor: '#008cba',
-          color: '#fff',
-          border: 'none',
-          borderRadius: '4px',
-          cursor: 'pointer',
-          fontSize: '1rem',
-        }}>
-        Calculate
-      </button>
+        <button
+          type='submit'
+          style={{
+            padding: '10px 20px',
+            backgroundColor: '#008cba',
+            color: '#fff',
+            border: 'none',
+            borderRadius: '4px',
+            cursor: 'pointer',
+            fontSize: '1rem',
+          }}>
+          Calculate
+        </button>
+      </form>
 
       {result !== null && <p style={{ color: 'green' }}>Result: {result}</p>}
 
