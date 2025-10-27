@@ -1,10 +1,21 @@
 import { useState } from 'react';
+import { add } from './stringCalculator';
 
 const App = () => {
   const [input, setInput] = useState('');
-  const [result] = useState(null);
+  const [result, setResult] = useState<number | null>(null);
+  const [error, setError] = useState<string>('');
 
-  const handleCalculate = () => {};
+  const handleCalculate = () => {
+    try {
+      setError('');
+      const sum = add(input);
+      setResult(sum);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+      setResult(null);
+    }
+  };
 
   return (
     <main style={{ padding: '20px', backgroundColor: '#fff', color: '#333' }}>
@@ -36,7 +47,7 @@ const App = () => {
         <textarea
           id='numbers-input'
           style={{ margin: '10px 0', color: '#333', width: '100%', minHeight: '80px' }}
-          placeholder='Enter numbers for calculation...'
+          placeholder='Enter numbers for calculation(comma separated)...'
           value={input}
           onChange={(e) => setInput(e.target.value)}
         />
@@ -56,7 +67,19 @@ const App = () => {
         </button>
       </form>
 
-      {result !== null && <p style={{ color: 'green' }}>Result: {result}</p>}
+      {/* Result display with ARIA live region for dynamic announcements */}
+      <div role='status' aria-live='polite' aria-atomic='true'>
+        {result !== null && !error && (
+          <p style={{ color: 'green', fontWeight: 'bold', marginTop: '15px' }}>
+            Result: {result}
+          </p>
+        )}
+        {error && (
+          <p style={{ color: 'red', fontWeight: 'bold', marginTop: '15px' }} role='alert'>
+            Error: {error}
+          </p>
+        )}
+      </div>
 
       <p style={{ fontSize: '0.9rem', color: '#666', marginTop: '10px' }}>
         Make sure you enter numbers correctly!
