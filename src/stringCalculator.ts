@@ -8,7 +8,9 @@ export function add(numbers: string): number {
   if (numbers.startsWith('//')) {
     const delimiterEnd = numbers.indexOf('\n');
     const customDelimiter = numbers.substring(2, delimiterEnd);
-    delimiter = new RegExp(customDelimiter);
+    // Escape special regex characters
+    const escapedDelimiter = customDelimiter.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    delimiter = new RegExp(escapedDelimiter);
     numString = numbers.substring(delimiterEnd + 1);
   }
 
